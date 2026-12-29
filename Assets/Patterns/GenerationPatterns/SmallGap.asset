@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GenerationPattern
   patternId: 0
   objects:
-  - prefab: {fileID: 943758676426304420, guid: bad968e648775704d9bf4b4817efcf4e, type: 3}
-    localPosition: {x: 2, y: -7.5}
-  - prefab: {fileID: 943758676426304420, guid: bad968e648775704d9bf4b4817efcf4e, type: 3}
-    localPosition: {x: 24, y: -7.5}
+  - prefab: {fileID: 7217148173429663013, guid: a8471c466f5b9ec49871c837736ecfef, type: 3}
+    localPosition: {x: 0, y: -3}
+  - prefab: {fileID: 7621061518670913905, guid: 993cfa57b68894141a7d3204ff0c58c9, type: 3}
+    localPosition: {x: 9, y: -3}
   floorSpans:
   - startX: 0
     endX: 10

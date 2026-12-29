@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GenerationPattern
   patternId: 3
   objects:
-  - prefab: {fileID: 943758676426304420, guid: bad968e648775704d9bf4b4817efcf4e, type: 3}
-    localPosition: {x: 8, y: -7.5}
+  - prefab: {fileID: 7621061518670913905, guid: 3e0f4303b5c81f44cb431cf177cf2c00, type: 3}
+    localPosition: {x: 0, y: -3}
   - prefab: {fileID: 8192527015852796839, guid: d891ee1f283d4244f9e3635c3c82e936, type: 3}
     localPosition: {x: 0, y: -5}
   - prefab: {fileID: 8192527015852796839, guid: d891ee1f283d4244f9e3635c3c82e936, type: 3}
@@ -24,3 +24,5 @@ MonoBehaviour:
     localPosition: {x: 3, y: -4.5}
   - prefab: {fileID: 8192527015852796839, guid: d891ee1f283d4244f9e3635c3c82e936, type: 3}
     localPosition: {x: 4.5, y: -4.25}
+  floorSpans: []
+  requiredTraversal: 0

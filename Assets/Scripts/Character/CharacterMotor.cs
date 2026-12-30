@@ -20,6 +20,8 @@ public class CharacterMotor : MonoBehaviour
 
     public float GravityScale => rb.gravityScale;
 
+    public Vector2 MoveDirection => moveDirection;
+
     private void FixedUpdate()
     {
         switch (mode)

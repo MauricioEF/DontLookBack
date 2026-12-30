@@ -848,7 +848,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3537490461746673148, guid: 1ef8fe2427c90cc40ad0f80d519a2780, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2763073755290410721}
   m_SourcePrefab: {fileID: 100100000, guid: 1ef8fe2427c90cc40ad0f80d519a2780, type: 3}
 --- !u!114 &2763073755290410716 stripped
 MonoBehaviour:
@@ -861,6 +864,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 08605f5a10dd9d44fa768d348f284c83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CharacterMotor
+--- !u!114 &2763073755290410717 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 312352795723026918, guid: 1ef8fe2427c90cc40ad0f80d519a2780, type: 3}
+  m_PrefabInstance: {fileID: 2763073755290410715}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81c6806213d872d4f9575d0358f64f4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterJumpController
+--- !u!95 &2763073755290410718 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5402815367100471316, guid: 1ef8fe2427c90cc40ad0f80d519a2780, type: 3}
+  m_PrefabInstance: {fileID: 2763073755290410715}
+  m_PrefabAsset: {fileID: 0}
+--- !u!212 &2763073755290410719 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 5036035878758801556, guid: 1ef8fe2427c90cc40ad0f80d519a2780, type: 3}
+  m_PrefabInstance: {fileID: 2763073755290410715}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2763073755290410720 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3537490461746673148, guid: 1ef8fe2427c90cc40ad0f80d519a2780, type: 3}
+  m_PrefabInstance: {fileID: 2763073755290410715}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2763073755290410721
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2763073755290410720}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d908c3431dcdf104291fdfa14c7f9a10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAnimationBridge
+  motor: {fileID: 2763073755290410716}
+  jumpController: {fileID: 2763073755290410717}
+  animator: {fileID: 2763073755290410718}
+  spriteRenderer: {fileID: 2763073755290410719}
+  spritesFaceRight: 1
+  movementThreshold: 0.01
 --- !u!1001 &3181477062728527294
 PrefabInstance:
   m_ObjectHideFlags: 0

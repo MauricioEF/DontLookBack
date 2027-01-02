@@ -154,6 +154,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 710441598610582242}
+  - component: {fileID: 2991645406333937863}
   m_Layer: 7
   m_Name: VisualRoot
   m_TagString: Untagged
@@ -178,6 +179,24 @@ Transform:
   - {fileID: 9157076198704317575}
   m_Father: {fileID: 5033019052396413583}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2991645406333937863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3537490461746673148}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d908c3431dcdf104291fdfa14c7f9a10, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterAnimationBridge
+  motor: {fileID: 1319923770450655675}
+  jumpController: {fileID: 312352795723026918}
+  animator: {fileID: 5402815367100471316}
+  spriteRenderer: {fileID: 5036035878758801556}
+  spritesFaceRight: 1
+  movementThreshold: 0.01
 --- !u!1 &7515179976596001589
 GameObject:
   m_ObjectHideFlags: 0
@@ -252,7 +271,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: eeb0fcfee8147e9449d69364abd31411, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0

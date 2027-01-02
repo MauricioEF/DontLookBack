@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public sealed class CharacterJumpController : MonoBehaviour
@@ -32,6 +33,10 @@ public sealed class CharacterJumpController : MonoBehaviour
 
     public int MaxAirJumps => maxAirJumps;
     public int RemainingAirJumps => remainingAirJumps;
+
+    public bool isGrounded => motor.Mode == CharacterMotorMode.Platforming && IsGroundedForJumpRules();
+
+    public event Action<CharacterJumpType> JumpPerformed;
 
     private void Awake()
     {
@@ -95,14 +100,14 @@ public sealed class CharacterJumpController : MonoBehaviour
         {
             //Different presses shouldn't reuse the same coyote window.
             coyoteRemaining = 0f;
-            PerformJump();
+            PerformJump(CharacterJumpType.Ground);
             return;
         }
 
         if (remainingAirJumps <= 0)
             return;
         remainingAirJumps--;
-        PerformJump();
+        PerformJump(CharacterJumpType.Air);
     }
 
     private void OnJumpReleased()
@@ -111,7 +116,7 @@ public sealed class CharacterJumpController : MonoBehaviour
         jumpSustainAvailable = false;
     }
 
-    private void PerformJump()
+    private void PerformJump(CharacterJumpType jumpType)
     {
         isPlayerJumpAscent = true;
         jumpSustainAvailable = inputReader.JumpHeld;
@@ -119,6 +124,8 @@ public sealed class CharacterJumpController : MonoBehaviour
 
         motor.SetVerticalVelocity(jumpVelocity);
         motor.SetGravityScale(baseGravityScale * heldRiseGravityMultiplier);
+
+        JumpPerformed?.Invoke(jumpType);
     }
 
     private void UpdateCoyoteAndAirJumps(bool isGrounded)

@@ -4,14 +4,17 @@ using UnityEngine.InputSystem;
 
 public enum InputMode
 {
-    Gameplay
+    Gameplay,
+    UI
 }
 
 public sealed class InputModeManager : MonoBehaviour
 {
+    [SerializeField] UIInputAdapter uiInputAdapter;
     private InputActions actions;
     private readonly List<ModeRequest> requests = new();
     private int nextRequestId;
+
     public InputMode CurrentMode
     {
 
@@ -22,6 +25,7 @@ public sealed class InputModeManager : MonoBehaviour
     public void Initialize(InputActions actions)
     {
         this.actions = actions;
+        uiInputAdapter.Initialize(actions);
         ApplyCurrentMode(force: true);
     }
     public InputModeLease AcquireMode(InputMode mode)
@@ -44,8 +48,20 @@ public sealed class InputModeManager : MonoBehaviour
     private void ApplyActionMaps(InputMode mode)
     {
         bool enableGameplay = mode == InputMode.Gameplay;
+        bool enableUI = mode == InputMode.UI;
+
+        if (!enableUI)
+        {
+            uiInputAdapter.SetInputEnabled(false);
+        }
 
         SetMapEnabled(actions.Gameplay.Get(), enableGameplay);
+        SetMapEnabled(actions.UI.Get(), enableUI);
+
+        if (enableUI)
+        {
+            uiInputAdapter.SetInputEnabled(true);
+        }
     }
 
     internal void ReleaseMode(int id)

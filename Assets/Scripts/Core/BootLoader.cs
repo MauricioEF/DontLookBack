@@ -28,7 +28,7 @@ public sealed class BootLoader : MonoBehaviour
 
     private IEnumerator LoadMainMenuAsync()
     {
-        sceneFlowService.LoadScene(SceneNames.TestsDau, false);
+        sceneFlowService.LoadScene(SceneNames.MainMenu, false);
         while (sceneFlowService.IsLoading)
         {
             if (sceneFlowService.CurrentLoadProgress >= 0.9f)
